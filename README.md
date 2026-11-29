@@ -1,4 +1,4 @@
-# GB Tooltip Manager (`gb-wow-tt_manager`)
+# GB Tooltip Manager (`gb-tt_manager`)
 
 A lightweight, library-free World of Warcraft addon that anchors the default game tooltip (`GameTooltip`) to a draggable, saved screen position.
 
@@ -14,16 +14,16 @@ Supports **Retail**, **Classic Forever (`_forever_`)**, and **Classic Era (`_cla
 
 ## Installation
 
-Copy (or symlink) this repository into your WoW `Interface/AddOns` directory as `gb-wow-tt_manager` (the folder name must match `gb-wow-tt_manager.toc`):
+Copy (or symlink) this repository into your WoW `Interface/AddOns` directory as `gb-tt_manager` (the folder name must match `gb-tt_manager.toc`):
 
-- **Retail**: `<WoW>/_retail_/Interface/AddOns/gb-wow-tt_manager`
-- **Classic Forever**: `<WoW>/_forever_/Interface/AddOns/gb-wow-tt_manager`
-- **Classic Era**: `<WoW>/_classic_era_/Interface/AddOns/gb-wow-tt_manager`
+- **Retail**: `<WoW>/_retail_/Interface/AddOns/gb-tt_manager`
+- **Classic Forever**: `<WoW>/_forever_/Interface/AddOns/gb-tt_manager`
+- **Classic Era**: `<WoW>/_classic_era_/Interface/AddOns/gb-tt_manager`
 
 Example symlink on Windows (PowerShell):
 
 ```powershell
-New-Item -ItemType SymbolicLink -Path "C:\Program Files (x86)\World of Warcraft\_retail_\Interface\AddOns\gb-wow-tt_manager" -Target "<path-to-repo>"
+New-Item -ItemType SymbolicLink -Path "C:\Program Files (x86)\World of Warcraft\_retail_\Interface\AddOns\gb-tt_manager" -Target "<path-to-repo>"
 ```
 
 ## Usage
@@ -68,7 +68,7 @@ Test in both **Retail** and **Classic Era**:
 
 ## Project Structure
 
-- `gb-wow-tt_manager.toc` — Addon metadata, multi-version `Interface` list (Retail & Classic Era), and `SavedVariables` declaration.
+- `gb-tt_manager.toc` — Addon metadata, multi-version `Interface` list (Retail, Classic Forever, and Classic Era), and `SavedVariables` declaration.
 - `Core.lua` — Shared addon namespace (`ns`), `SavedVariables` initialization/defaults, and slash command registration.
 - `Anchor.lua` — Draggable anchor frame, position persistence/sanitization, and `GameTooltip_SetDefaultAnchor` secure hook.
 - `Options.lua` — Native Blizzard Settings panel (with legacy `InterfaceOptions` fallback).
