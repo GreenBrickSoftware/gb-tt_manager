@@ -1,5 +1,8 @@
 # GB Tooltip Manager (`gb-tt_manager`)
 
+> [!NOTE]
+> **AI Assistance Disclosure:** Portions of this project—including boilerplate generation, debugging, and documentation—were developed with the assistance of AI tools. All code has been reviewed, tested, and validated by a human maintainer.
+
 A lightweight, library-free World of Warcraft addon that anchors the default game tooltip (`GameTooltip`) to a draggable, saved screen position.
 
 Supports **Retail**, **Classic Forever (`_forever_`)**, and **Classic Era (`_classic_era_`)** using a single multi-interface `.toc` and Blizzard's native APIs (`hooksecurefunc`, `Settings` API with legacy `InterfaceOptions` fallback, and `SavedVariables`).
