@@ -44,7 +44,7 @@ end
 local function HandleSlashCommand(input)
 	local command = (input or ""):match("^%s*(%S*)"):lower()
 
-	if command == "" then
+	if command == "" or command == "options" or command == "config" then
 		if ns.OpenOptions then
 			ns.OpenOptions()
 		end
