@@ -36,3 +36,7 @@ While unlocked:
 | `/gbtt toggle` | Toggle anchor lock state |
 | `/gbtt reset` | Reset anchor to default position |
 | `/gbtt help` | Print available commands |
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
