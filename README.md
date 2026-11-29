@@ -2,7 +2,7 @@
 
 A lightweight, library-free World of Warcraft addon that anchors the default game tooltip (`GameTooltip`) to a draggable, saved screen position.
 
-Supports **Retail** and **Classic Era (Forever)** using a single multi-interface `.toc` and Blizzard's native APIs (`hooksecurefunc`, `Settings` API with legacy `InterfaceOptions` fallback, and `SavedVariables`).
+Supports **Retail**, **Classic Forever (`_forever_`)**, and **Classic Era (`_classic_era_`)** using a single multi-interface `.toc` and Blizzard's native APIs (`hooksecurefunc`, `Settings` API with legacy `InterfaceOptions` fallback, and `SavedVariables`).
 
 ## Features
 
@@ -17,6 +17,7 @@ Supports **Retail** and **Classic Era (Forever)** using a single multi-interface
 Copy (or symlink) this repository into your WoW `Interface/AddOns` directory as `gb-wow-tt_manager` (the folder name must match `gb-wow-tt_manager.toc`):
 
 - **Retail**: `<WoW>/_retail_/Interface/AddOns/gb-wow-tt_manager`
+- **Classic Forever**: `<WoW>/_forever_/Interface/AddOns/gb-wow-tt_manager`
 - **Classic Era**: `<WoW>/_classic_era_/Interface/AddOns/gb-wow-tt_manager`
 
 Example symlink on Windows (PowerShell):
