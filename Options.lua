@@ -1,5 +1,6 @@
 local _, ns = ...
 
+local PARENT_CATEGORY_NAME = "GreenBrickSoftware"
 local controls = {}
 
 local function SetCheckboxText(checkbox, text)
@@ -114,15 +115,67 @@ local function BuildOptionsPanel()
 	return panel
 end
 
+local function BuildParentPanel()
+	local parentFrame = CreateFrame("Frame", "GBAddonSettingsParentPanel", UIParent)
+	parentFrame.name = PARENT_CATEGORY_NAME
+
+	local title = parentFrame:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+	title:SetPoint("TOPLEFT", 16, -16)
+	title:SetText(PARENT_CATEGORY_NAME)
+
+	local subtitle = parentFrame:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+	subtitle:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
+	subtitle:SetText("Suite of lightweight World of Warcraft addons")
+
+	return parentFrame
+end
+
+local function GetOrCreateModernParentCategory()
+	_G.GBAddonSettings = _G.GBAddonSettings or {}
+	local registry = _G.GBAddonSettings
+
+	if not registry.parentCategory then
+		local parentFrame = registry.parentFrame or BuildParentPanel()
+		local parentCategory = Settings.RegisterCanvasLayoutCategory(parentFrame, PARENT_CATEGORY_NAME)
+		Settings.RegisterAddOnCategory(parentCategory)
+		registry.parentFrame = parentFrame
+		registry.parentCategory = parentCategory
+	end
+
+	return registry.parentCategory
+end
+
+local function EnsureLegacyParentCategory()
+	_G.GBAddonSettings = _G.GBAddonSettings or {}
+	local registry = _G.GBAddonSettings
+
+	if not registry.legacyParentFrame then
+		local parentFrame = BuildParentPanel()
+		InterfaceOptions_AddCategory(parentFrame)
+		registry.legacyParentFrame = parentFrame
+	end
+
+	return registry.legacyParentFrame
+end
+
 function ns.InitOptions()
 	local panel = BuildOptionsPanel()
 	ns.optionsPanel = panel
 
 	if Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory then
-		local category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
-		Settings.RegisterAddOnCategory(category)
-		ns.settingsCategory = category
+		if Settings.RegisterCanvasLayoutSubcategory then
+			local parentCategory = GetOrCreateModernParentCategory()
+			local subCategory = Settings.RegisterCanvasLayoutSubcategory(parentCategory, panel, panel.name)
+			Settings.RegisterAddOnCategory(subCategory)
+			ns.settingsCategory = subCategory
+		else
+			local category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
+			Settings.RegisterAddOnCategory(category)
+			ns.settingsCategory = category
+		end
 	elseif InterfaceOptions_AddCategory then
+		EnsureLegacyParentCategory()
+		panel.parent = PARENT_CATEGORY_NAME
 		InterfaceOptions_AddCategory(panel)
 	end
 
