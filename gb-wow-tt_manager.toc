@@ -1,0 +1,10 @@
+## Interface: 120105, 120107, 11508, 11509, 11510
+## Title: GB Tooltip Manager
+## Notes: Anchors the default WoW tooltip to a draggable, saved position.
+## Author: GreenBrickSoftware
+## Version: 0.1.0
+## SavedVariables: GBTooltipManagerDB
+
+Core.lua
+Anchor.lua
+Options.lua
