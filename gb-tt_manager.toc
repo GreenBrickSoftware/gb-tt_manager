@@ -3,6 +3,7 @@
 ## Notes: Anchors the default WoW tooltip to a draggable, saved position.
 ## Author: GreenBrickSoftware
 ## Version: 0.1.0
+## IconTexture: Interface\AddOns\gb-tt_manager\Media\icon.tga
 ## SavedVariables: GBTooltipManagerDB
 
 Core.lua
