@@ -1,7 +1,7 @@
 # GB Tooltip Manager (`gb-tt_manager`)
 
 > [!NOTE]
-> **AI Disclaimer:** This addon is built with the help of AI.
+> **AI Assistance Disclosure:** Portions of this project—including boilerplate generation, debugging, and documentation—were developed with the assistance of AI tools. All code has been reviewed, tested, and validated by a human maintainer.
 
 A lightweight, library-free World of Warcraft addon that anchors the default game tooltip (`GameTooltip`) to a draggable, saved screen position.
 
